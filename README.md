@@ -3,7 +3,7 @@
 Portfolio of noob_dev, a full-stack developer who builds bots, web tools and small apps.
 Bilingual (EN / TH), dark and light themes.
 
-**Live:** https://noob-dev.vercel.app · **Main site & devlog:** https://coolboy450.github.io/
+**Live:** https://noob-dev-portfolio.vercel.app · **Main site & devlog:** https://coolboy450.github.io/
 
 ## What's inside
 

@@ -19,7 +19,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://noob-dev.vercel.app"),
+  metadataBase: new URL("https://noob-dev-portfolio.vercel.app"),
   title: "noob_dev — full-stack developer, bots & automation",
   description:
     "Portfolio of noob_dev: an indie full-stack developer who builds Discord bots, web tools and small apps that real people use.",
