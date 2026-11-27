@@ -41,7 +41,7 @@ function StaticCard() {
           <div className="mx-auto flex aspect-square w-40 items-center justify-center overflow-hidden rounded-[12px] border-2 border-accent bg-bg font-mono text-6xl font-semibold">
             {photo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={CARD_PHOTO} alt="" className="size-full object-cover object-[50%_30%]" onError={() => setPhoto(false)} />
+              <img src={CARD_PHOTO} alt="" className="size-full object-cover object-[50%_15%]" onError={() => setPhoto(false)} />
             ) : (
               <span>
                 n<span className="text-accent">_</span>

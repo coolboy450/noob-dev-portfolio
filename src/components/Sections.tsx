@@ -5,6 +5,7 @@ import { site, skills, ui } from "@/lib/content";
 import { usePrefs } from "./Prefs";
 import Reveal from "./Reveal";
 import { Logo } from "./Nav";
+import Portrait from "./Portrait";
 
 export function SectionHead({ id, label, title, note }: { id: string; label: string; title: string; note?: string }) {
   return (
@@ -20,21 +21,26 @@ export function About() {
   const { t } = usePrefs();
   return (
     <section id="about" className="wrap py-24" aria-labelledby="about-title">
-      <SectionHead id="about-title" label={t(ui.about.label)} title={t(ui.about.title)} />
-      <div className="grid gap-12 md:grid-cols-[1.6fr_1fr]">
-        <Reveal className="space-y-4 text-lg text-muted">
-          {ui.about.body.map((p, i) => (
-            <p key={i}>{t(p)}</p>
-          ))}
+      <div className="grid items-center gap-12 md:grid-cols-[1fr_1.3fr]">
+        <Reveal>
+          <Portrait alt={t(ui.about.photoAlt)} badge={t(ui.about.available)} />
         </Reveal>
-        <Reveal delay={0.1} className="grid content-start gap-4">
-          {ui.about.facts.map((f) => (
-            <div key={f.v} className="card flex items-baseline justify-between gap-4 p-6">
-              <span className="text-muted">{t(f.k)}</span>
-              <span className="font-mono text-3xl font-semibold text-text">{f.v}</span>
-            </div>
-          ))}
-        </Reveal>
+        <div>
+          <SectionHead id="about-title" label={t(ui.about.label)} title={t(ui.about.title)} />
+          <Reveal className="-mt-4 space-y-4 text-lg text-muted">
+            {ui.about.body.map((p, i) => (
+              <p key={i}>{t(p)}</p>
+            ))}
+          </Reveal>
+          <Reveal delay={0.1} className="mt-8 grid grid-cols-3 gap-3">
+            {ui.about.facts.map((f) => (
+              <div key={f.v} className="card p-4">
+                <span className="block font-mono text-2xl font-semibold text-text">{f.v}</span>
+                <span className="mt-1 block text-xs text-muted">{t(f.k)}</span>
+              </div>
+            ))}
+          </Reveal>
+        </div>
       </div>
     </section>
   );

@@ -53,6 +53,8 @@ export const ui = {
   about: {
     label: { en: "> about", th: "> about" },
     title: { en: "Still a beginner. On purpose.", th: "ยังเป็นมือใหม่ แบบตั้งใจ" },
+    photoAlt: { en: "Portrait of noob_dev in a black suit", th: "รูปของ noob_dev ในชุดสูทสีดำ" },
+    available: { en: "open to work", th: "พร้อมรับงาน" },
     body: [
       {
         en: "“noob” isn't a confession, it's a habit. Every project starts with something I don't know yet: a new API, a new runtime, a problem nobody wrote a tutorial for. I learn it by shipping it.",

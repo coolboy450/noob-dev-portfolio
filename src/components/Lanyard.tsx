@@ -87,15 +87,19 @@ async function drawFront(photo: HTMLImageElement | null) {
   const fs = 500;
   c.save();
   roundRect(c, fx, fy, fs, fs, 40);
-  c.fillStyle = "#161B22";
+  // dark frame with a green glow behind the cut-out photo
+  const glow = c.createRadialGradient(fx + fs / 2, fy + fs * 0.45, 20, fx + fs / 2, fy + fs * 0.45, fs * 0.7);
+  glow.addColorStop(0, "#2f4a14");
+  glow.addColorStop(1, "#161B22");
+  c.fillStyle = glow;
   c.fill();
   c.clip();
   if (photo) {
     const s = Math.max(fs / photo.width, fs / photo.height);
     const w = photo.width * s;
     const h = photo.height * s;
-    // keep the head in frame: centre the crop at ~38% down the photo
-    const oy = Math.min(fy, Math.max(fy + fs - h, fy + fs / 2 - h * 0.38));
+    // keep head and shoulders in frame: centre the crop at ~25% down the photo
+    const oy = Math.min(fy, Math.max(fy + fs - h, fy + fs / 2 - h * 0.25));
     c.drawImage(photo, fx + (fs - w) / 2, oy, w, h);
   } else {
     c.fillStyle = "#E6EDF3";

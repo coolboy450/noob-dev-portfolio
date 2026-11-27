@@ -1,1 +1,1 @@
-export const CARD_PHOTO = "/card/photo.webp";
+export const CARD_PHOTO = "/card/cutout.webp";
